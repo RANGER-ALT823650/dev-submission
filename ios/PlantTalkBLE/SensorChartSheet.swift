@@ -103,6 +103,15 @@ struct SensorChartSheet: View {
         .presentationDragIndicator(.visible)
         .task(id: timeRange) {
             await loadData()
+            if let database {
+                do {
+                    for try await _ in database.historyReadingsObservation() {
+                        await loadData()
+                    }
+                } catch {
+                    // Ignore observation stream completion/errors
+                }
+            }
         }
     }
 

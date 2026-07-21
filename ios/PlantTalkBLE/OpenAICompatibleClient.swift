@@ -248,13 +248,12 @@ struct OpenAICompatibleClient: Sendable {
         guard let message else { return false }
         let text = message.lowercased()
         let imageMarkers = [
-            "image", "vision", "multimodal", "image_url",
-            for keyword in ["image", "picture", "vision", "multimodal"] {
+            "image", "picture", "vision", "multimodal", "image_url"
         ]
         let unsupportedMarkers = [
             "not support", "doesn't support", "does not support",
             "unsupported", "text-only", "text only", "only text",
-            for keyword in ["invalid content type", "unsupported", "text only", "only supports text"] {
+            "invalid content type", "only supports text"
         ]
         return imageMarkers.contains(where: text.contains)
             && unsupportedMarkers.contains(where: text.contains)
@@ -415,7 +414,7 @@ enum AIClientError: LocalizedError {
         case .toolRoundLimitExceeded:
             "The model requested tools consecutively too many times. Query stopped."
         case .unsupportedImageInput(let model):
-            "The model service confirmed that \x27\(model)\x27 does not support image input. Please switch to a model that supports vision before sending."
+            "The model service confirmed that '\(model)' does not support image input. Please switch to a model that supports vision before sending."
         }
     }
 }

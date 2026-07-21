@@ -807,7 +807,7 @@ actor PlantDatabase {
 
     /// Emits an initial snapshot and then a fresh array after every committed write.
     /// Only includes readings from **today** (local calendar) to keep the live list compact.
-    func historyReadingsObservation() -> AsyncValueObservation<[HistoryReading]> {
+    nonisolated func historyReadingsObservation() -> AsyncValueObservation<[HistoryReading]> {
         ValueObservation
             .tracking { db in
                 let todayStart = Calendar.current.startOfDay(for: Date())

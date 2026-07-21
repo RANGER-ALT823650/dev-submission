@@ -378,35 +378,6 @@ struct AISettingsView: View {
             Button("OK", role: .cancel) {}
         } message: {
             Text(statusMessage ?? "")
-            } footer: {
-                Text("Saves DASHSCOPE_API_KEY or OpenAI API Key for real-time voice sessions. For Bailian, a workspace WebSocket URL is recommended. For OpenAI, use wss://api.openai.com/v1/realtime.")
-            }
-
-            Section {
-                TextEditor(text: $systemPrompt)
-                    .frame(minHeight: 180)
-            } header: {
-                Text("System Prompt (Plant Persona)")
-            } footer: {
-                Text("This prompt is sent as a system message with each request. Live sensor data is appended as another system context.")
-            }
-
-            Section {
-                Button("Save Settings") {
-                    save()
-                }
-                .frame(maxWidth: .infinity)
-            } footer: {
-                Text("Saving settings persists URLs, models, prompts, and any non-empty API Keys. An empty field means the saved key remains unchanged.")
-            }
-        }
-        .navigationTitle("AI Model Settings")
-        .navigationBarTitleDisplayMode(.inline)
-        .scrollDismissesKeyboard(.interactively)
-        .alert("AI Model Settings", isPresented: $isShowingStatus) {
-            Button("OK", role: .cancel) {}
-        }
-            Text(statusMessage ?? "")
         }
     }
 

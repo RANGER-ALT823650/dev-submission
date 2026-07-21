@@ -90,23 +90,31 @@ enum PlantArtworkStorage {
     private static let metadataFileName = "artwork.json"
 
     static func load() -> PlantArtwork? {
-        guard let directoryURL,
-              let image = UIImage(contentsOfFile: directoryURL
-                .appendingPathComponent(imageFileName).path),
-              let metadataData = try? Data(contentsOf: directoryURL
-                .appendingPathComponent(metadataFileName)),
-              let metadata = try? JSONDecoder().decode(Metadata.self, from: metadataData) else {
-            return nil
+        if let directoryURL,
+           let image = UIImage(contentsOfFile: directoryURL
+             .appendingPathComponent(imageFileName).path),
+           let metadataData = try? Data(contentsOf: directoryURL
+             .appendingPathComponent(metadataFileName)),
+           let metadata = try? JSONDecoder().decode(Metadata.self, from: metadataData) {
+            return PlantArtwork(
+                image: image,
+                scale: PlantArtworkCrop.clampedScale(CGFloat(metadata.scale)),
+                normalizedOffset: CGSize(
+                    width: CGFloat(metadata.offsetX),
+                    height: CGFloat(metadata.offsetY)
+                )
+            )
         }
 
-        return PlantArtwork(
-            image: image,
-            scale: PlantArtworkCrop.clampedScale(CGFloat(metadata.scale)),
-            normalizedOffset: CGSize(
-                width: CGFloat(metadata.offsetX),
-                height: CGFloat(metadata.offsetY)
+        if let defaultImage = UIImage(named: "DefaultPlantCard") {
+            return PlantArtwork(
+                image: defaultImage,
+                scale: 1.0,
+                normalizedOffset: .zero
             )
-        )
+        }
+
+        return nil
     }
 
     static func save(_ artwork: PlantArtwork?) {

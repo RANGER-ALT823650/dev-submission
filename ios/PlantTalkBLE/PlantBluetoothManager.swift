@@ -119,6 +119,7 @@ final class PlantBluetoothManager: NSObject {
     /// never reconnects in the background and races the website for the ESP32.
     @ObservationIgnored private var connectWhenBluetoothIsReady = false
     @ObservationIgnored private var lastKnownDeviceID: String?
+    private(set) var mockDeviceID: String?
 
     private(set) var state: ConnectionState = .idle
     private(set) var reading: PlantReading?
@@ -127,14 +128,22 @@ final class PlantBluetoothManager: NSObject {
     /// Keeps historical tools scoped to the last plant device even after BLE
     /// disconnects. Live tools still require `state == .connected`.
     var currentOrLastKnownDeviceID: String? {
-        peripheral?.identifier.uuidString ?? lastKnownDeviceID
+        peripheral?.identifier.uuidString ?? mockDeviceID ?? lastKnownDeviceID
     }
 
     /// A live reading can only be used for the device currently connected in
     /// this process. Historical conversations retain their separately bound ID.
     var connectedDeviceID: String? {
         guard state == .connected else { return nil }
-        return peripheral?.identifier.uuidString
+        return peripheral?.identifier.uuidString ?? mockDeviceID
+    }
+
+    /// Injects mock reading and sets simulated connected state.
+    func injectMockReading(_ newReading: PlantReading, deviceID: String) {
+        self.mockDeviceID = deviceID
+        self.reading = newReading
+        self.state = .connected
+        completeImmediateReadingIfNeeded(with: newReading)
     }
 
     init(database: PlantDatabase? = nil) {
@@ -178,8 +187,13 @@ final class PlantBluetoothManager: NSObject {
     /// five-minute schedule. Completion waits for a new live notification,
     /// not merely for CoreBluetooth to acknowledge the control write.
     func requestImmediateReading(timeout: TimeInterval = 8) async throws -> PlantReading {
-        guard state == .connected,
-              peripheral != nil,
+        guard state == .connected else {
+            throw ImmediateSampleError.notReady
+        }
+        if let mockReading = reading, mockDeviceID != nil {
+            return mockReading
+        }
+        guard peripheral != nil,
               dataCharacteristic != nil,
               controlCharacteristic != nil else {
             throw ImmediateSampleError.notReady

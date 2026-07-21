@@ -141,7 +141,9 @@ enum PlantToolMetric: String, CaseIterable, Codable, Sendable {
     }
 }
 
-/// Th    static let definitions: [AIModelToolDefinition] = [
+/// The declarations exposed to model providers.
+enum PlantDataToolCatalog {
+    static let definitions: [AIModelToolDefinition] = [
         AIModelToolDefinition(
             name: PlantToolName.currentSensorReading.rawValue,
             description: "Used when the user asks about the current, present, or immediate state of the plant environment. Only returns real-time readings and collection time from a connected BLE device; state clearly if unavailable.",
@@ -173,6 +175,7 @@ enum PlantToolMetric: String, CaseIterable, Codable, Sendable {
     /// convey the capability; this text conveys the decision policy.
     static let usageInstructions = """
         Available tools can read the current BLE sensor, recent history, historical summaries, and historical trends; there is also an immediate sampling action that can only be used with explicit authorization.
+        Language requirement: Always respond strictly in English regardless of the user's input language.
         Tool mapping: get_current_sensor_reading for current readings, get_latest_historical_reading for the most recent history record, get_sensor_summary for historical summaries, and get_sensor_series for historical trends; refresh_current_sensor_reading is only used for immediate sampling with explicit authorization.
         Only call tools when the user's question depends on real sensor readings, a specified time period, or changes/trends; do not call them for general conversations or general plant care knowledge.
         Prefer querying the minimal time range required to answer the question, and prefer historical summaries over trends.
@@ -212,6 +215,7 @@ enum PlantToolMetric: String, CaseIterable, Codable, Sendable {
         var required = ["period", "metrics"]
         if includeGranularity { required.append("granularity") }
         return .init(properties: properties, required: required)
+    }
 }
 
 @MainActor

@@ -37,6 +37,7 @@
 		BC7182B5EDC20C1864582396 /* HistoryTransferProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC1EC0AC4C5B704E792A1A3F /* HistoryTransferProtocolTests.swift */; };
 		C73A929F85876992944F91A3 /* PlantArtworkCropTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E721EF74498C2582B350924 /* PlantArtworkCropTests.swift */; };
 		C756635B10D1D60457FCCBEA /* PlantDatabaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BC9EC6588F21FA957130C30 /* PlantDatabaseTests.swift */; };
+		D149AC4CFADBABA40EDC96CD /* PlantMockDataGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B02103D9FC87A065E778B9F6 /* PlantMockDataGenerator.swift */; };
 		D38300DF3DB8C01960656B0D /* QwenRealtimeConversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7CE95AF285FE0829631724B /* QwenRealtimeConversation.swift */; };
 		D9359F9D5D564D1A7B3E19B0 /* OpenAICompatibleClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7CD7BD3116B7DE7F9D94F2 /* OpenAICompatibleClient.swift */; };
 		DBBCB5456BACBA6BEAAC9913 /* TextConversationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFB78923A16E617E7CFEE47A /* TextConversationView.swift */; };
@@ -81,6 +82,7 @@
 		917B8307C377A69C58E33022 /* PlantTalkBLEApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantTalkBLEApp.swift; sourceTree = "<group>"; };
 		A7CE95AF285FE0829631724B /* QwenRealtimeConversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QwenRealtimeConversation.swift; sourceTree = "<group>"; };
 		AFB78923A16E617E7CFEE47A /* TextConversationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextConversationView.swift; sourceTree = "<group>"; };
+		B02103D9FC87A065E778B9F6 /* PlantMockDataGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantMockDataGenerator.swift; sourceTree = "<group>"; };
 		B6EC131A2D56E78478954626 /* SensorChartSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorChartSheet.swift; sourceTree = "<group>"; };
 		B770E1F2E97EFA5BC194D3B8 /* PlantDataTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantDataTools.swift; sourceTree = "<group>"; };
 		BAB6EA8A742C4B6C2891AC60 /* ConversationListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationListView.swift; sourceTree = "<group>"; };
@@ -133,6 +135,7 @@
 				05099F394FC182A10A30211A /* PlantDatabase.swift */,
 				B770E1F2E97EFA5BC194D3B8 /* PlantDataTools.swift */,
 				1A9FC1D3529DE15855CD2692 /* PlantMemory.swift */,
+				B02103D9FC87A065E778B9F6 /* PlantMockDataGenerator.swift */,
 				D6237A24CE1893E70859F6D7 /* PlantReading.swift */,
 				917B8307C377A69C58E33022 /* PlantTalkBLEApp.swift */,
 				A7CE95AF285FE0829631724B /* QwenRealtimeConversation.swift */,
@@ -304,6 +307,7 @@
 				753D161E7A2A314E64517B2C /* PlantDataTools.swift in Sources */,
 				97261A6E27E1CD119898F13C /* PlantDatabase.swift in Sources */,
 				E16609BD95D4F86AA9A009DA /* PlantMemory.swift in Sources */,
+				D149AC4CFADBABA40EDC96CD /* PlantMockDataGenerator.swift in Sources */,
 				2F1BF0B32E4F67C8D497A7B5 /* PlantReading.swift in Sources */,
 				EF082AFA2428C2C243A58803 /* PlantTalkBLEApp.swift in Sources */,
 				D38300DF3DB8C01960656B0D /* QwenRealtimeConversation.swift in Sources */,
@@ -369,7 +373,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.PlantTalkBLE;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.PlantTalkBLEDemo;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -508,7 +512,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.PlantTalkBLE;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.PlantTalkBLEDemo;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};

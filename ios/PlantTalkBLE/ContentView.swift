@@ -214,6 +214,9 @@ struct ContentView: View {
         } message: {
             Text(textChatStartError ?? "Unable to bind to the current plant.")
         }
+        .onAppear {
+            PlantMockDataGenerator.shared.resumeIfActive(database: database, bluetooth: bluetooth)
+        }
     }
 
     private var screenLayers: some View {
@@ -222,6 +225,7 @@ struct ContentView: View {
                 HomeDashboard(
                     reading: bluetooth.reading,
                     database: database,
+                    bluetooth: bluetooth,
                     isDetailsExpanded: $isPlantDetailsExpanded,
                     plantArtwork: plantArtworkBinding,
                     isTextComposerFocused: $isHomeTextComposerFocused,
@@ -801,6 +805,7 @@ private struct TextChatLaunch: Identifiable, Equatable {
 private struct HomeDashboard: View {
     let reading: PlantReading?
     let database: PlantDatabase
+    let bluetooth: PlantBluetoothManager
     @Binding var isDetailsExpanded: Bool
     @Binding var plantArtwork: PlantArtwork?
     let isTextComposerFocused: FocusState<Bool>.Binding
@@ -808,6 +813,9 @@ private struct HomeDashboard: View {
     let voiceVisualDriver: VoiceVisualDriver
     let onTextSend: (TextChatLaunch) -> Void
     let onPrimaryButtonTap: () -> Void
+
+    @AppStorage("hasImportedMockData") private var hasImportedMockData = false
+    @State private var isImportingMockData = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -851,6 +859,44 @@ private struct HomeDashboard: View {
                         SensorReadingGrid(reading: reading, database: database)
                             .padding(.top, 12)
                             .transition(sensorGridTransition)
+                    } else if !hasImportedMockData {
+                        Button(action: importMockData) {
+                            HStack(spacing: 8) {
+                                if isImportingMockData {
+                                    ProgressView()
+                                        .controlSize(.small)
+                                } else {
+                                    Image(systemName: "sparkles")
+                                        .font(.body.weight(.semibold))
+                                        .foregroundStyle(.orange)
+                                    Text("Import Mock Data for Testing")
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(.primary)
+                                }
+                            }
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 12)
+                            .background(
+                                Capsule(style: .continuous)
+                                    .fill(.ultraThinMaterial)
+                                    .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 3)
+                            )
+                            .overlay(
+                                Capsule(style: .continuous)
+                                    .stroke(
+                                        LinearGradient(
+                                            colors: [.orange.opacity(0.6), .yellow.opacity(0.4)],
+                                            startPoint: .leading,
+                                            endPoint: .trailing
+                                        ),
+                                        lineWidth: 1.5
+                                    )
+                            )
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(isImportingMockData)
+                        .padding(.top, 20)
+                        .transition(.scale(scale: 0.9).combined(with: .opacity))
                     }
 
                     Spacer(minLength: 0)
@@ -900,6 +946,18 @@ private struct HomeDashboard: View {
     private func toggleDetails() {
         withAnimation(layoutAnimation) {
             isDetailsExpanded.toggle()
+        }
+    }
+
+    private func importMockData() {
+        guard !isImportingMockData else { return }
+        isImportingMockData = true
+        Task {
+            await PlantMockDataGenerator.shared.importMockData(database: database, bluetooth: bluetooth)
+            withAnimation(layoutAnimation) {
+                hasImportedMockData = true
+                isImportingMockData = false
+            }
         }
     }
 }
@@ -1485,6 +1543,7 @@ private struct HomeDashboardPreview: View {
                 receivedAt: .now
             ),
             database: try! PlantDatabase.makeDefault(),
+            bluetooth: PlantBluetoothManager(),
             isDetailsExpanded: $isExpanded,
             plantArtwork: $plantArtwork,
             isTextComposerFocused: $isTextComposerFocused,

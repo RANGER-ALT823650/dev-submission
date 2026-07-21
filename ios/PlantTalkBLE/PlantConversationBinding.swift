@@ -42,6 +42,7 @@ struct PlantConversationBinding: Equatable, Sendable {
         if let deviceID {
             return """
                 Conversation scope: This session is bound to "\(plantDisplayName)" (ESP32 Device ID: \(deviceID)).
+                Language requirement: Always answer strictly in English.
                 Unless the user explicitly specifies another object, descriptions like "it", "this plant", "temperature", "humidity", "soil", "light", and "history" all refer to this plant; do not ask the user to clarify which plant they are referring to.
                 Local sensor tools are fixed to this ESP32 device ID. Call tools as needed for data questions; do not guess, substitute, or mix data from other devices.
                 When a tool returns `error` or `unavailable`, describe its limitations accurately; specifically, do not misrepresent "unbound device" as "no historical data".

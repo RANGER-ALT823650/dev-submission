@@ -3166,37 +3166,37 @@ private extension ToolInvocation {
         switch toolName {
         case "get_current_sensor_reading":
             DisplayMetadata(
-            return "Current Readings"
+                title: "Current Readings",
                 iconName: "dot.radiowaves.left.and.right",
                 tint: .green
             )
         case "refresh_current_sensor_reading":
             DisplayMetadata(
-            return "On-Demand Sample"
+                title: "On-Demand Sample",
                 iconName: "sensor.tag.radiowaves.forward",
                 tint: .teal
             )
         case "get_latest_historical_reading":
             DisplayMetadata(
-            return "Latest History"
+                title: "Latest History",
                 iconName: "clock.arrow.circlepath",
                 tint: .orange
             )
         case "get_sensor_summary":
             DisplayMetadata(
-            return "Sensor Summary"
+                title: "Sensor Summary",
                 iconName: "chart.bar.xaxis",
                 tint: .blue
             )
         case "get_sensor_series":
             DisplayMetadata(
-            return "Sensor Trend"
+                title: "Sensor Trend",
                 iconName: "chart.xyaxis.line",
                 tint: .purple
             )
         default:
             DisplayMetadata(
-            return "Plant Data Query"
+                title: "Plant Data Query",
                 iconName: "leaf.circle",
                 tint: .teal
             )
@@ -3793,7 +3793,7 @@ struct TextConversationImageInteractionPreview: View {
         guard conversation == nil, preparationError == nil else { return }
         do {
             let conversation = try await database.createConversation(
-        TextConversationView(previewState: .interactivePreview, title: "Image Interaction Preview")
+                title: "Image Interaction Preview"
             )
             let storedImage = try historyAttachment.encodedChatAttachment()
             let baseDate = Date(timeIntervalSince1970: 1_788_800_000)

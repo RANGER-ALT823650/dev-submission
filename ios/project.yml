@@ -23,7 +23,7 @@ targets:
     info:
       path: PlantTalkBLE/Info.plist
       properties:
-        CFBundleDisplayName: Plant Talk
+        CFBundleDisplayName: Plant Talk Demo
         NSBluetoothAlwaysUsageDescription: 此 App 使用蓝牙连接植物传感器并读取环境数据。
         NSCameraUsageDescription: 此 App 使用相机拍摄植物照片并进行状态分析。
         NSMicrophoneUsageDescription: 此 App 使用麦克风与植物进行实时语音对话。
@@ -35,7 +35,7 @@ targets:
       - package: GRDB
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.PlantTalkBLE
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.PlantTalkBLEDemo
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
         ASSETCATALOG_COMPILER_APPICON_NAME: "AppIcon"

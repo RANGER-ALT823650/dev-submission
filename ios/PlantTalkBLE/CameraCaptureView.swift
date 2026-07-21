@@ -470,10 +470,8 @@ private struct ConversationPhotoLibraryPanel: View {
             .aspectRatio(1, contentMode: .fit)
         }
         .buttonStyle(.plain)
-                .accessibilityLabel("Select photo")
-        .accessibilityValue(
-                .accessibilityValue(selectionIndex.map { "Selected, photo \($0 + 1)" } ?? "Not selected")
-        )
+        .accessibilityLabel("Select photo")
+        .accessibilityValue(selectionIndex.map { "Selected, photo \($0 + 1)" } ?? "Not selected")
     }
 
     @ViewBuilder
