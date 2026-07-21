@@ -2,7 +2,7 @@
 
 An interactive, AI-powered plant companion app that gives your plants a voice through real-time environmental sensors and multimodal LLM models.
 
-> 💡 *Inspired by Codex team's open source project*
+> 💡 *Inspired by Codex team's open source project https://github.com/openai/planttalk*
 
 ---
 
