@@ -39,7 +39,7 @@ open PlantTalkBLE.xcodeproj
 
 ### 3. Configure AI Models
 1. Tap **Settings (Gear Icon)** -> **AI Model Settings**.
-2. Enter your API Key for OpenAI, DeepSeek, or Qwen (DashScope).
+2. Enter your API Key for OpenAI.
 3. Start asking your plant about its health, temperature, or care advice via text or real-time voice!
 
 ---
