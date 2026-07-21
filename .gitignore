@@ -28,3 +28,11 @@ node_modules/
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Media & Screenshots at root
+/*.png
+/*.jpg
+/*.jpeg
+/*.mp4
+/*.key
+
