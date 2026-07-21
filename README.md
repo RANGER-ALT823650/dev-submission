@@ -57,6 +57,14 @@ open PlantTalkBLE.xcodeproj
 
 ---
 
+## 🚀 Development with Codex and GPT-5.6
+
+* **How Codex accelerated the workflow:** I used Codex as an engineering partner across SwiftUI, ESP32 firmware, BLE protocol design, automated tests, and documentation. It turned concrete bug reports into focused code changes, traced issues across the full firmware → BLE → SQLite → UI path, and shortened the build–test–debug loop while keeping each change reviewable.
+* **Where I made the key decisions:** I retained ownership of the product and engineering trade-offs: building a standalone, local-first iOS app instead of requiring an always-on Mac; keeping offline history in an ESP32 ring buffer; acknowledging BLE batches only after an atomic SQLite commit; separating a provider-neutral sensor-tool layer from text and realtime model adapters; storing user-supplied keys in Keychain; and manually refining the final interaction and animation quality. Codex proposed implementations and surfaced evidence, while I set the constraints, selected the approach, and defined the acceptance criteria.
+* **How GPT-5.6 is integrated:** GPT-5.6 powers the Codex workflow used to plan, implement, review, and validate the project. At runtime, Plant Talk's configurable OpenAI-compatible text adapter can also use GPT-5.6 when it is available through the configured endpoint: the user supplies the model ID and API key, and the model receives conversation context plus controlled function-calling access to live readings, historical summaries, and trend data. Realtime voice remains a separate provider-specific path, and no API key is committed to this repository.
+
+---
+
 ## 📄 License
 
 [MIT License](LICENSE)
